@@ -1,5 +1,7 @@
 #pragma once
 
+#include<stdexcept>
+
 template<typename T, size_t n>
 class Array {
 private:
@@ -36,8 +38,14 @@ public:
 		return arr;
 	}
 
-	size_t size() {
+	size_t size() const {
 		return n;
+	}
+
+	void fill(const T& value) {
+		for (int i = 0; i < n; i++) {
+			arr[i] = value;
+		}
 	}
 
 };
